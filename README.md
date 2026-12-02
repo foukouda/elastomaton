@@ -163,7 +163,7 @@ flowchart LR
 | --- | --- | --- |
 | PC software | Test profiles, limit checks, logging, live plot | To be written |
 | Motion and acquisition controller | Generates the waveform and timestamps all data, so PC delays affect neither | To be selected |
-| Servo drive, motor, linear module | Moves the clamp | In the CAD, datasheets to check |
+| Servo drive, motor, linear module | Moves the clamp | Part numbers confirmed on the product pages; manuals to read |
 | Clamps and frame | Hold the coupon without slip or tearing | Clamps: first CAD, not validated. Frame: to be designed |
 | Load cell and amplifier | Force, for stress-strain data and the force limit | To be selected |
 | Electrode contacts, multiplexer, ohmmeter | 4-wire resistance on several traces | To be designed |
@@ -171,27 +171,29 @@ flowchart LR
 
 ***
 
-## PRELIMINARY HARDWARE
+## MOTION HARDWARE
 
-The current CAD assembly holds three motion components. **No datasheet has been checked yet**: the values below are inferred from the part numbers and must be confirmed before ordering or designing around them.
+The three motion components in the CAD are confirmed against the supplier's product pages (StepperOnline, 2 December 2026). The motor and drive are sold together as the kit [`A6-RS100L2A1-M17`](https://www.omc-stepperonline.com/fr/kit-de-servomoteur-ca-rs485-100w-serie-a6-3-000rpm-0-32nm-codeur-absolu-17-bits-ip67-a6-rs100l2a1-m17), with 3 m motor and encoder cables, and the module's page lists this kit as a compatible motor. Listed prices that day: €98.99 for the kit and €109.71 for the module. The manuals have not been read yet.
 
-| Component | Part number | To confirm |
-| --- | --- | --- |
-| Linear module | `LK60-40DL10S3-210` | 210 mm stroke and 10 mm screw lead (inferred), maximum speed, accuracy, load limits, life, included sensors |
-| Servo motor | `A6M40-100L2A1-M17` | 100 W, 40 mm frame; 17-bit encoder (inferred), torque, speed, fit with the module |
-| Servo drive | `A6-200RS` | Motor compatibility, supply, control interfaces, encoder output, STO (Safe Torque Off) |
+| Component | Part number | From the product page | Still to check |
+| --- | --- | --- | --- |
+| Linear module | [`LK60-40DL10S3-210`](https://www.omc-stepperonline.com/fr/serie-lk60-entrainement-par-vis-a-billes-charge-maximale-horizontale-verticale-20kg-6kg-course-210mm-pour-moteur-servo-lk60-40dl10s3-210) | 210 mm stroke; Ø 12 mm C7 ball screw, 10 mm lead; ± 0.01 mm position accuracy; 500 mm/s max; 170 N rated thrust; 20 kg horizontal payload; 3 NPN photoelectric sensors included; Ø 8 × 25 mm input shaft for a 40 mm, 100 W servo | Life; sensor wiring and positions |
+| Servo motor | `A6M40-100L2A1-M17` | 220 VAC, 100 W; 0.32 Nm rated, 1.12 Nm peak; 3,000 rpm rated, 6,000 rpm max; 17-bit absolute magnetic encoder, single-turn (multi-turn needs the encoder cable with battery box); IP67; Ø 8 mm shaft; no brake | — |
+| Servo drive | `A6-200RS` | 220 VAC single-phase, 200 W; pulse, RS485 or analogue control; 2 kHz speed-loop bandwidth | No STO (Safe Torque Off) is listed: the series sells separate `-STO` models. I/O connector and encoder output |
 
-### Preliminary check
+### Check against the specification
 
-Assuming a 210 mm stroke, a 10 mm lead, a 17-bit encoder, 3,000 rpm rated speed and 90 % screw efficiency:
+From the product pages, with 90 % screw efficiency assumed for the peak thrust:
 
 | Check | Result | Assessment |
 | --- | --- | --- |
 | Stroke (M3) | 50 mm needed, 210 mm available | Sufficient, before end-stop margins |
 | Gauge length range (M2, M3) | 20 mm gap to 150 mm needs 130 mm of travel | One fixed-clamp position covers the range |
-| Speed (M4) | 100 mm/s = 600 rpm | Likely achievable; check the module limit |
-| Resolution (M5) | About 0.08 µm, theoretical | Encoder is sufficient; clamp slip is not included |
-| Thrust | About 180 N continuous | **Well above the 5–50 N load cell range**: overload protection is essential |
+| Speed (M4) | 100 mm/s needed, 500 mm/s available | Sufficient, with margin for D4 |
+| Resolution (M5) | About 0.08 µm per encoder count; ± 0.01 mm module accuracy | Sufficient; clamp slip is not included |
+| Thrust | 170 N rated; about 630 N from the motor's 1.12 Nm peak torque | **Far above the 5–50 N load cell range**: the drive's torque limit and overload protection are essential |
+| Limit switches and homing (P3) | 3 sensors on the module; single-turn absolute encoder | Two sensors as limit switches, one for homing at each start-up, unless the battery encoder cable is fitted |
+| Emergency stop (P4) | No STO listed for the `A6-200RS` | Cut the drive's power with a safety contactor, or choose an STO model; confirm in the manual |
 
 ***
 
@@ -220,6 +222,7 @@ The first clamps and load-cell mount, designed around the linear module, are in 
 | Clamps | Two 3D-printed PLA plates per clamp, 130 × 52 mm, for a 100 mm-wide coupon; closed by two M6 screws in heat-set inserts | Grip without slip; coupon width against M2 (up to about 30 mm) |
 | Moving clamp | Printed table fixed to the carriage by four M5 × 20 screws; clamp held on the table by four M5 × 12 screws in heat-set inserts | Thread depth in the carriage |
 | Load cell and fixed clamp | Load cell across the end of the module, on a printed support; fixed clamp on the cell's loaded end, as S2 requires | Cell capacity and load direction; bending from the off-centre mount; overload protection (P6) |
+| Travel | Clamps 185 mm apart in the modelled position; from the module model, the carriage can move about 198 mm towards the load cell and 6 mm away from it | The clamps meet before the end of the module: limit switch and software limit positions. The 20–150 mm gauge-length range fits |
 
 `Machine_cellule.step` includes the manufacturers' models of the linear module and the load cell; they remain under their manufacturers' terms (see [License](#license)). The renders are made from the STEP files by [`source/rendu.py`](CAO/mors_et_cellule/source/rendu.py).
 
@@ -263,11 +266,11 @@ At 50 samples per cycle, 100,000 cycles produce 5 million rows, so data is split
 
 ## SAFETY
 
-> ⚠️ The servo can push about **180 N**, far beyond what the coupon or a small load cell can take. The load cell needs mechanical overload protection, and the drive's torque must be limited.
+> ⚠️ The servo can push **170 N** continuously and about **630 N** at peak torque, far beyond what the coupon or a small load cell can take. The load cell needs mechanical overload protection, and the drive's torque must be limited.
 
-> ⚠️ The emergency stop must work **without the PC or its software**. Its circuit is designed from the drive manual and a risk assessment.
+> ⚠️ The emergency stop must work **without the PC or its software**. Its circuit is designed from the drive manual and a risk assessment. No STO input is listed for the `A6-200RS`, so the stop may have to cut the drive's power through a safety contactor.
 
-> ⚠️ Mechanical end stops back up the limit switches. A guard keeps hands away from pinch points and contains a coupon if it breaks.
+> ⚠️ Mechanical end stops back up the limit switches. In the current CAD the clamps meet before the carriage reaches the end of the module, so the limits must stop it first. A guard keeps hands away from pinch points and contains a coupon if it breaks.
 
 > ⚠️ Motion stops if communication with the PC is lost, and never restarts after a fault without operator confirmation.
 
@@ -280,13 +283,13 @@ At 50 samples per cycle, 100,000 cycles produce 5 million rows, so data is split
 | D1 | Coupon material, dimensions, maximum strain and expected force | Simple pull test on a sample. **Comes first**: load cell, clamps and electronics depend on it |
 | D2 | Load cell range and accuracy | After D1; interchangeable cells if forces vary widely |
 | D3 | Creep at constant force in the first version? | Start with relaxation, with a controller that can add force control |
-| D4 | 5 Hz needed for strokes over 10 mm (triangle) or 6.4 mm (sine)? | Keep 100 mm/s and the operating range above |
+| D4 | 5 Hz needed for strokes over 10 mm (triangle) or 6.4 mm (sine)? | Keep 100 mm/s and the operating range above; the module allows up to 500 mm/s if needed |
 | D5 | Strain resolution | 0.1 % strain, or 0.02 mm at 20 mm gauge length |
 | D6 | Number of traces, resistance range, accuracy, current, sampling rate | Measure sample traces, unstretched and stretched |
 | D7 | Capacitance or impedance in the first version? | Start with resistance; keep contacts and wiring ready for it |
 | D8 | Independent displacement measurement | Camera tracking marks on the coupon: measures real strain and reveals slip |
 | D9 | Maximum strain for ramp-to-failure | After D1 |
-| D10 | Are the module, motor and drive already bought? | If not, check datasheets, D1, D4 and D9 before ordering |
+| D10 | Are the module, motor and drive already bought? | Product pages checked (see [Motion hardware](#motion-hardware)); if not bought yet, check D1, D4 and D9 before ordering |
 
 ***
 
