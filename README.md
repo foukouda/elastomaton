@@ -1,3 +1,7 @@
+<p align="center" width="100%">
+  <img alt="Logo" width="33%" src="logos/LOGO.svg">
+</p>
+
 <h1 align="center">ELASTOMATON</h1>
 
 <p align="center">
@@ -6,7 +10,7 @@
 
 <p align="center" width="100%">
   <a href="LICENSE">
-    <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue">
+    <img alt="License: CERN-OHL-P v2" src="https://img.shields.io/badge/License-CERN--OHL--P%20v2-blue">
   </a>
   <img alt="Status" src="https://img.shields.io/badge/Status-Specification-orange">
   <img alt="Software: Python" src="https://img.shields.io/badge/Software-Python-3776AB">
@@ -261,6 +265,7 @@ Planned layout, to be filled as the project grows:
     ├─ mechanical    # Frame, clamps, guard and assembly CAD (STEP exports)
     ├─ electronics   # Load-cell amplifier, multiplexer, contacts, safety circuit
     ├─ firmware      # Motion and acquisition controller
+    ├─ logos         # Project logo
     ├─ software      # Python control, logging and live plot
     └─ data          # Example datasets and analysis notebooks
 
@@ -287,11 +292,28 @@ Open a GitHub Issue and include:
 
 ## LICENSE
 
-This project is released under the **MIT License**. See [LICENSE](LICENSE) for the full text.
+Hardware design files in this repository are released under the **CERN Open Hardware Licence Version 2 – Permissive (CERN-OHL-P v2)**.
 
-Under the MIT License:
-- You may use, copy, modify, publish, distribute and sell this work freely
-- The copyright notice and the licence text must be kept in all copies or substantial portions
-- The work is provided "as is", without warranty
+See [LICENSE](LICENSE) for the full licence text.
 
-> CAD models of commercial parts, if added to this repository, remain under their manufacturers' terms.
+Under CERN-OHL-P v2:
+- You may use, study, modify, and manufacture this design freely
+- Derivative works do **not** need to remain open-source
+- Modified files must carry a notice identifying the changes made and their author
+- The original copyright and attribution notice must be preserved
+
+```
+Copyright The elastomaton contributors 2026.
+
+This source describes Open Hardware and is licensed under the CERN-OHL-P v2.
+
+You may redistribute and modify this documentation and make products using it
+under the terms of the CERN-OHL-P v2 (https://cern.ch/cern-ohl). This
+documentation is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING
+OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE.
+Please see the CERN-OHL-P v2 for applicable conditions.
+```
+
+> CAD models of commercial parts, if added to this repository, remain under their manufacturers' terms. The logo is not covered by the licence.
+
+> For more on CERN-OHL licences: [cern.ch/cern-ohl](https://cern.ch/cern-ohl)
