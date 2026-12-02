@@ -24,6 +24,10 @@
 
 One clamp is fixed and a linear actuator moves the other. A load cell measures the force, and separate contacts connect to the electrodes. Position, force and electrical data are logged together, on one clock.
 
+<p align="center" width="100%">
+  <img alt="CAD of the tester: linear module, moving clamp on the carriage and fixed clamp on the load cell" width="90%" src="CAO/mors_et_cellule/images/vue_ensemble.png">
+</p>
+
 Its tests must be repeatable, run unattended, and answer two questions:
 
 1. How does the sensor's electrical response change under strain?
@@ -37,7 +41,7 @@ The project covers the whole machine:
 - Python software for test control, logging and live plotting
 - safety circuit
 
-> ℹ️ The project is at the **specification stage**. The values below are targets from the current draft specification, and several depend on the [open decisions](#open-decisions).
+> ℹ️ The project is at the **specification stage**, with a first CAD of the clamps (see [Current CAD](#current-cad)). The values below are targets from the current draft specification, and several depend on the [open decisions](#open-decisions).
 
 ***
 
@@ -160,7 +164,7 @@ flowchart LR
 | PC software | Test profiles, limit checks, logging, live plot | To be written |
 | Motion and acquisition controller | Generates the waveform and timestamps all data, so PC delays affect neither | To be selected |
 | Servo drive, motor, linear module | Moves the clamp | In the CAD, datasheets to check |
-| Clamps and frame | Hold the coupon without slip or tearing | To be designed |
+| Clamps and frame | Hold the coupon without slip or tearing | Clamps: first CAD, not validated. Frame: to be designed |
 | Load cell and amplifier | Force, for stress-strain data and the force limit | To be selected |
 | Electrode contacts, multiplexer, ohmmeter | 4-wire resistance on several traces | To be designed |
 | Safety circuit | Emergency stop independent of the PC, limit switches, guard | To be designed |
@@ -188,6 +192,36 @@ Assuming a 210 mm stroke, a 10 mm lead, a 17-bit encoder, 3,000 rpm rated speed 
 | Speed (M4) | 100 mm/s = 600 rpm | Likely achievable; check the module limit |
 | Resolution (M5) | About 0.08 µm, theoretical | Encoder is sufficient; clamp slip is not included |
 | Thrust | About 180 N continuous | **Well above the 5–50 N load cell range**: overload protection is essential |
+
+***
+
+## CURRENT CAD
+
+The first clamps and load-cell mount, designed around the linear module, are in [`CAO/mors_et_cellule`](CAO/mors_et_cellule). **Work in progress**: strength, grip without slip and the load cell's capacity are not validated, and no load or slip test has been run yet. Design notes, open points and the checks done are in [ANALYSE.md](CAO/mors_et_cellule/ANALYSE.md) (in French).
+
+<table>
+  <tr>
+    <td width="68%"><img alt="Load-cell side: printed support, load cell and fixed clamp" src="CAO/mors_et_cellule/images/cote_cellule.png"></td>
+    <td width="32%"><img alt="Moving clamp, exploded view" src="CAO/mors_et_cellule/images/mors_mobile_eclate.png"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Load-cell side: printed support, load cell and fixed clamp</sub></td>
+    <td align="center"><sub>Moving clamp, exploded: table, clamp plates, M5 and M6 screws</sub></td>
+  </tr>
+</table>
+
+<p align="center" width="100%">
+  <img alt="Top view of the tester" width="100%" src="CAO/mors_et_cellule/images/vue_dessus.png">
+  <br><sub>Top view in the modelled position, with 185 mm between the clamps</sub>
+</p>
+
+| Part | Design | To check |
+| --- | --- | --- |
+| Clamps | Two 3D-printed PLA plates per clamp, 130 × 52 mm, for a 100 mm-wide coupon; closed by two M6 screws in heat-set inserts | Grip without slip; coupon width against M2 (up to about 30 mm) |
+| Moving clamp | Printed table fixed to the carriage by four M5 × 20 screws; clamp held on the table by four M5 × 12 screws in heat-set inserts | Thread depth in the carriage |
+| Load cell and fixed clamp | Load cell across the end of the module, on a printed support; fixed clamp on the cell's loaded end, as S2 requires | Cell capacity and load direction; bending from the off-centre mount; overload protection (P6) |
+
+`Machine_cellule.step` includes the manufacturers' models of the linear module and the load cell; they remain under their manufacturers' terms (see [License](#license)). The renders are made from the STEP files by [`source/rendu.py`](CAO/mors_et_cellule/source/rendu.py).
 
 ***
 
@@ -262,7 +296,7 @@ Planned layout, to be filled as the project grows:
 
     .
     ├─ docs          # Specification, decision log, test procedures
-    ├─ mechanical    # Frame, clamps, guard and assembly CAD (STEP exports)
+    ├─ CAO           # Mechanical CAD: clamps, load-cell mount, frame, guard (STEP, sources, renders)
     ├─ electronics   # Load-cell amplifier, multiplexer, contacts, safety circuit
     ├─ firmware      # Motion and acquisition controller
     ├─ logos         # Project logo
