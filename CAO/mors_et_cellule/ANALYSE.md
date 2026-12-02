@@ -28,3 +28,5 @@ Le contrôle indépendant avec FreeCAD a été tenté mais son processus s'est a
 Le dossier STEP contient les pièces individuelles, le sous-ensemble mobile et l'assemblage de positionnement. Les deux scripts CadQuery ont été conservés comme trace de la construction. Ils utilisent les fichiers STEP d'origine fournis localement et des chemins locaux vers les répertoires outputs, work et Downloads. Leur exécution nécessite CadQuery et l'adaptation de ces chemins à l'environnement. Les sources STEP d'origine du fabricant ne sont pas incluses séparément.
 
 L'assemblage de la machine est un assemblage de positionnement, avec des composants STEP importés sans historique paramétrique Fusion. Les pièces peuvent être modifiées directement dans Fusion après import.
+
+Le dossier images contient des rendus des fichiers STEP du dossier STEP, produits par `source/rendu.py`. Ce script lit directement les fichiers du dépôt ; son en-tête indique les paquets Python nécessaires.
