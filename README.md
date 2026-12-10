@@ -226,6 +226,8 @@ The first clamps and load-cell mount, designed around the linear module, are in 
 
 `Machine_cellule.step` includes the manufacturers' models of the linear module and the load cell; they remain under their manufacturers' terms (see [License](#license)). The renders are made from the STEP files by [`source/rendu.py`](CAO/mors_et_cellule/source/rendu.py).
 
+A complete bench assembly, with the servo motor, the drive, a clamp on the carriage and a clamp on the load cell, is in [`CAO/banc`](CAO/banc) as STEP files exported from SolidWorks. It is also work in progress; see its [README](CAO/banc/README.md) (in French).
+
 ***
 
 ## TEST WORKFLOW
