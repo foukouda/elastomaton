@@ -161,7 +161,7 @@ flowchart LR
 
 | Subsystem | Role | Status |
 | --- | --- | --- |
-| PC software | Test profiles, limit checks, logging, live plot | To be written |
+| PC software | Test profiles, limit checks, logging, live plot | First tool: [`software/jog_a6.py`](software/jog_a6.py) jogs the carriage from the keyboard over the drive's USB Modbus link, with software travel limits. Test profiles, logging and plot to be written |
 | Motion and acquisition controller | Generates the waveform and timestamps all data, so PC delays affect neither | To be selected |
 | Servo drive, motor, linear module | Moves the clamp | Part numbers confirmed on the product pages; manuals to read |
 | Clamps and frame | Hold the coupon without slip or tearing | Clamps: first CAD, not validated. Frame: to be designed |
